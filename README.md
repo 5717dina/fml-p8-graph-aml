@@ -4,7 +4,7 @@ Financial Machine Learning (QRM3007.01-00) final project.
 Question: does transaction-graph information help detect illicit Bitcoin transactions, and does detection hold after the dark-market shutdown (step 43)?
 
 ## Live app
-**App URL:** _to be added after deployment_ (Streamlit Community Cloud, entrypoint `app/streamlit_app.py`).
+**App URL:** https://forfml.streamlit.app (Streamlit Community Cloud, entrypoint `app/streamlit_app.py`).
 Without an API key the app opens in demo mode: the Report agent uses a fixed template and four demo scenarios (two of them hostile) can be run with one click.
 
 ## Layout
