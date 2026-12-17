@@ -1,0 +1,10 @@
+# Dependencies for the deployed app only (Streamlit Cloud reads this file next to the entrypoint).
+# The full experiment needs ../requirements.txt (torch, torch_geometric).
+streamlit>=1.40
+pandas
+pyarrow
+numpy
+matplotlib
+networkx
+langgraph
+anthropic

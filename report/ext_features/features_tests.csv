@@ -1,0 +1,19 @@
+comparison,scope,estimate,ci_lo,ci_hi,verdict
+AF+G1 structure - baseline,35-49,-0.0052,-0.011,-0.0002,worse
+AF+G1 structure - baseline,35-42,-0.0046,-0.0109,0.0003,no significant difference
+AF+G1 structure - baseline,43-49,-0.0007,-0.0029,0.0,no significant difference
+AF+G2 2-hop - baseline,35-49,-0.0323,-0.0691,-0.009,worse
+AF+G2 2-hop - baseline,35-42,-0.0171,-0.0455,-0.0,worse
+AF+G2 2-hop - baseline,43-49,-0.0057,-0.0183,0.0,no significant difference
+AF+G3 rank - baseline,35-49,-0.03,-0.0545,-0.0158,worse
+AF+G3 rank - baseline,35-42,-0.0179,-0.0308,-0.0093,worse
+AF+G3 rank - baseline,43-49,-0.0049,-0.0146,0.0,no significant difference
+AF+G4 neigh-score - baseline,35-49,-0.005,-0.0165,0.0022,no significant difference
+AF+G4 neigh-score - baseline,35-42,-0.0025,-0.015,0.005,no significant difference
+AF+G4 neigh-score - baseline,43-49,-0.0014,-0.0049,0.0,no significant difference
+AF+G1+G2+G3 - baseline,35-49,-0.0194,-0.0383,-0.0041,worse
+AF+G1+G2+G3 - baseline,35-42,-0.0142,-0.0295,-0.0013,worse
+AF+G1+G2+G3 - baseline,43-49,-0.0024,-0.0084,0.0004,no significant difference
+AF+all - baseline,35-49,-0.0082,-0.0236,0.0049,no significant difference
+AF+all - baseline,35-42,-0.0091,-0.0269,0.0045,no significant difference
+AF+all - baseline,43-49,-0.0003,-0.0013,0.0019,no significant difference

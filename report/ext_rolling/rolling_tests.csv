@@ -1,0 +1,25 @@
+comparison,scope,estimate,ci_lo,ci_hi,share_boot_le_0,verdict
+RF expanding d=1 (AF) - RF static (AF),43-49,0.1089,0.0006,0.2274,0.019,better
+RF expanding d=1 (AF) - RF static (AF),35-49,0.02,0.0031,0.0545,0.007,better
+RF expanding d=1 adapt-thr (AF) - RF static (AF),43-49,0.606,0.0704,0.8242,0.0,better
+RF expanding d=1 adapt-thr (AF) - RF static (AF),35-49,0.0545,0.0032,0.1783,0.014,better
+RF expanding d=2 (AF) - RF static (AF),43-49,0.0037,0.0003,0.0172,0.019,better
+RF expanding d=2 (AF) - RF static (AF),35-49,0.0015,-0.0201,0.0205,0.428,no significant difference
+RF expanding d=2 adapt-thr (AF) - RF static (AF),43-49,0.4668,0.0228,0.7216,0.0,better
+RF expanding d=2 adapt-thr (AF) - RF static (AF),35-49,0.0279,-0.0122,0.1392,0.189,no significant difference
+RF expanding d=4 (AF) - RF static (AF),43-49,0.0032,0.0002,0.0157,0.019,better
+RF expanding d=4 (AF) - RF static (AF),35-49,-0.0064,-0.0299,0.0162,0.712,no significant difference
+RF expanding d=4 adapt-thr (AF) - RF static (AF),43-49,0.0409,-0.0002,0.0922,0.074,no significant difference
+RF expanding d=4 adapt-thr (AF) - RF static (AF),35-49,-0.0134,-0.0365,0.0105,0.9,no significant difference
+RF decay lam=0.95 d=1 (AF) - RF static (AF),43-49,0.0996,0.0007,0.2084,0.019,better
+RF decay lam=0.95 d=1 (AF) - RF static (AF),35-49,0.0187,0.0008,0.0519,0.02,better
+RF decay lam=0.95 d=1 adapt-thr (AF) - RF static (AF),43-49,0.6079,0.0743,0.8091,0.0,better
+RF decay lam=0.95 d=1 adapt-thr (AF) - RF static (AF),35-49,0.0569,0.006,0.184,0.006,better
+RF step-norm expanding d=1 (AF) - RF static (AF),43-49,0.018,-0.0039,0.0569,0.141,no significant difference
+RF step-norm expanding d=1 (AF) - RF static (AF),35-49,-0.1175,-0.1791,-0.0635,1.0,worse
+RF step-norm expanding d=1 adapt-thr (AF) - RF static (AF),43-49,0.2239,-0.0028,0.368,0.028,no significant difference
+RF step-norm expanding d=1 adapt-thr (AF) - RF static (AF),35-49,-0.1101,-0.193,-0.0321,0.993,worse
+RF expanding d=1 (LF) - RF static (LF),43-49,0.0786,0.0006,0.1737,0.019,better
+RF expanding d=1 (LF) - RF static (LF),35-49,0.0161,0.0036,0.0413,0.004,better
+RF expanding d=1 adapt-thr (LF) - RF static (LF),43-49,0.3332,-0.0092,0.5467,0.093,no significant difference
+RF expanding d=1 adapt-thr (LF) - RF static (LF),35-49,0.0113,-0.0273,0.085,0.314,no significant difference

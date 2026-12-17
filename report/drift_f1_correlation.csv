@@ -1,0 +1,6 @@
+,spearman_F1_vs_PSI
+Random forest (AF),0.094
+GCN (AF),0.007
+RF + GCN emb. (AF),0.04
+Logistic (AF),-0.032
+Threshold rule (AF),-0.189

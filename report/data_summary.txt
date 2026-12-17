@@ -1,0 +1,7 @@
+nodes: 203,769
+edges: 234,355
+raw feature columns (incl. time step): 166
+model features: local LF = 93, all AF = 165
+illicit: 4,545  licit: 42,019  unknown: 157,205
+edges crossing time steps: 0
+time steps: 1-49

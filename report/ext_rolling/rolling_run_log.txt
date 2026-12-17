@@ -1,0 +1,50 @@
+
+=== AF ===
+  RF static (AF)                     F1=0.815 [0.644,0.899] PR-AUC=0.797 pre43=0.909 post43=0.029 top50 post=0.037
+  RF expanding d=1 (AF)              F1=0.835 [0.683,0.908] PR-AUC=0.898 pre43=0.912 post43=0.138 top50 post=0.357
+  RF expanding d=1 adapt-thr (AF)    F1=0.869 [0.777,0.921] PR-AUC=0.898 pre43=0.907 post43=0.635 top50 post=0.357
+  RF expanding d=2 (AF)              F1=0.816 [0.642,0.896] PR-AUC=0.858 pre43=0.901 post43=0.033 top50 post=0.314
+  RF expanding d=2 adapt-thr (AF)    F1=0.843 [0.730,0.905] PR-AUC=0.858 pre43=0.895 post43=0.496 top50 post=0.314
+  RF expanding d=4 (AF)              F1=0.808 [0.633,0.891] PR-AUC=0.828 pre43=0.894 post43=0.033 top50 post=0.237
+  RF expanding d=4 adapt-thr (AF)    F1=0.801 [0.634,0.880] PR-AUC=0.828 pre43=0.888 post43=0.070 top50 post=0.237
+  decay lam=1.0: val PR-AUC 0.9906
+  decay lam=0.95: val PR-AUC 0.9917
+  decay lam=0.9: val PR-AUC 0.9897
+  decay lam=0.8: val PR-AUC 0.9900
+  RF decay lam=0.95 d=1 (AF)         F1=0.834 [0.685,0.906] PR-AUC=0.900 pre43=0.911 post43=0.129 top50 post=0.369
+  RF decay lam=0.95 d=1 adapt-thr (AF) F1=0.872 [0.783,0.921] PR-AUC=0.900 pre43=0.912 post43=0.637 top50 post=0.369
+  RF step-norm static (AF)           F1=0.572 [0.374,0.678] PR-AUC=0.683 pre43=0.708 post43=0.020 top50 post=0.057
+  RF step-norm expanding d=1 (AF)    F1=0.697 [0.525,0.786] PR-AUC=0.768 pre43=0.781 post43=0.047 top50 post=0.186
+  RF step-norm expanding d=1 adapt-thr (AF) F1=0.705 [0.533,0.791] PR-AUC=0.768 pre43=0.780 post43=0.253 top50 post=0.186
+  elapsed 1739s
+
+=== LF ===
+  RF static (LF)                     F1=0.795 [0.621,0.878] PR-AUC=0.789 pre43=0.891 post43=0.028 top50 post=0.029
+  RF expanding d=1 (LF)              F1=0.811 [0.649,0.889] PR-AUC=0.849 pre43=0.896 post43=0.106 top50 post=0.223
+  RF expanding d=1 adapt-thr (LF)    F1=0.806 [0.673,0.878] PR-AUC=0.849 pre43=0.890 post43=0.361 top50 post=0.223
+                                                    comparison  scope  estimate   ci_lo   ci_hi  share_boot_le_0                    verdict
+0                       RF expanding d=1 (AF) - RF static (AF)  43-49    0.1089  0.0006  0.2274            0.019                     better
+1                       RF expanding d=1 (AF) - RF static (AF)  35-49    0.0200  0.0031  0.0545            0.007                     better
+2             RF expanding d=1 adapt-thr (AF) - RF static (AF)  43-49    0.6060  0.0704  0.8242            0.000                     better
+3             RF expanding d=1 adapt-thr (AF) - RF static (AF)  35-49    0.0545  0.0032  0.1783            0.014                     better
+4                       RF expanding d=2 (AF) - RF static (AF)  43-49    0.0037  0.0003  0.0172            0.019                     better
+5                       RF expanding d=2 (AF) - RF static (AF)  35-49    0.0015 -0.0201  0.0205            0.428  no significant difference
+6             RF expanding d=2 adapt-thr (AF) - RF static (AF)  43-49    0.4668  0.0228  0.7216            0.000                     better
+7             RF expanding d=2 adapt-thr (AF) - RF static (AF)  35-49    0.0279 -0.0122  0.1392            0.189  no significant difference
+8                       RF expanding d=4 (AF) - RF static (AF)  43-49    0.0032  0.0002  0.0157            0.019                     better
+9                       RF expanding d=4 (AF) - RF static (AF)  35-49   -0.0064 -0.0299  0.0162            0.712  no significant difference
+10            RF expanding d=4 adapt-thr (AF) - RF static (AF)  43-49    0.0409 -0.0002  0.0922            0.074  no significant difference
+11            RF expanding d=4 adapt-thr (AF) - RF static (AF)  35-49   -0.0134 -0.0365  0.0105            0.900  no significant difference
+12                 RF decay lam=0.95 d=1 (AF) - RF static (AF)  43-49    0.0996  0.0007  0.2084            0.019                     better
+13                 RF decay lam=0.95 d=1 (AF) - RF static (AF)  35-49    0.0187  0.0008  0.0519            0.020                     better
+14       RF decay lam=0.95 d=1 adapt-thr (AF) - RF static (AF)  43-49    0.6079  0.0743  0.8091            0.000                     better
+15       RF decay lam=0.95 d=1 adapt-thr (AF) - RF static (AF)  35-49    0.0569  0.0060  0.1840            0.006                     better
+16            RF step-norm expanding d=1 (AF) - RF static (AF)  43-49    0.0180 -0.0039  0.0569            0.141  no significant difference
+17            RF step-norm expanding d=1 (AF) - RF static (AF)  35-49   -0.1175 -0.1791 -0.0635            1.000                      worse
+18  RF step-norm expanding d=1 adapt-thr (AF) - RF static (AF)  43-49    0.2239 -0.0028  0.3680            0.028  no significant difference
+19  RF step-norm expanding d=1 adapt-thr (AF) - RF static (AF)  35-49   -0.1101 -0.1930 -0.0321            0.993                      worse
+20                      RF expanding d=1 (LF) - RF static (LF)  43-49    0.0786  0.0006  0.1737            0.019                     better
+21                      RF expanding d=1 (LF) - RF static (LF)  35-49    0.0161  0.0036  0.0413            0.004                     better
+22            RF expanding d=1 adapt-thr (LF) - RF static (LF)  43-49    0.3332 -0.0092  0.5467            0.093  no significant difference
+23            RF expanding d=1 adapt-thr (LF) - RF static (LF)  35-49    0.0113 -0.0273  0.0850            0.314  no significant difference
+done in 1938s

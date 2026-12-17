@@ -1,0 +1,13 @@
+{
+  "model": "Random forest (AF)",
+  "threshold": 0.38,
+  "val_pr_auc": 0.9906804145703121,
+  "test_f1": 0.8149,
+  "test_f1_35_42": 0.9087,
+  "test_f1_43_49": 0.0294,
+  "test_precision": 0.9397,
+  "test_recall": 0.7193,
+  "psi_warn": 0.5588949999999999,
+  "psi_warn_rule": "warn when a step's mean PSI exceeds the 95th percentile of the mean PSI of the training steps (1-34)",
+  "top_k": 50
+}

@@ -1,0 +1,8 @@
+feature_set,n_features,val_pr_auc
+AF (baseline),165,0.9907
+AF+G1 structure,171,0.9906
+AF+G2 2-hop,258,0.9895
+AF+G3 rank,185,0.99
+AF+G4 neigh-score,168,0.9914
+AF+G1+G2+G3,284,0.9897
+AF+all,287,0.991

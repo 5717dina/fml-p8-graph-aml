@@ -1,0 +1,77 @@
+
+=== AF ===
+  GAT (AF) s42                       F1=0.346 [0.163,0.463] PR-AUC=0.368 pre43=0.396 post43=0.000
+  RF + GAT late fusion (AF) s42      F1=0.576 [0.386,0.698] PR-AUC=0.749 pre43=0.702 post43=0.028
+    (291s)
+  EvolveGCN (AF) s42                 F1=0.464 [0.318,0.571] PR-AUC=0.399 pre43=0.554 post43=0.234
+  RF + EvolveGCN late fusion (AF) s42 F1=0.512 [0.323,0.655] PR-AUC=0.686 pre43=0.705 post43=0.136
+    (207s)
+  GAT (AF) s43                       F1=0.337 [0.164,0.460] PR-AUC=0.316 pre43=0.384 post43=0.000
+  RF + GAT late fusion (AF) s43      F1=0.520 [0.333,0.649] PR-AUC=0.715 pre43=0.650 post43=0.039
+    (254s)
+  EvolveGCN (AF) s43                 F1=0.431 [0.271,0.527] PR-AUC=0.340 pre43=0.511 post43=0.031
+  RF + EvolveGCN late fusion (AF) s43 F1=0.567 [0.393,0.680] PR-AUC=0.733 pre43=0.694 post43=0.067
+    (171s)
+  GAT (AF) s44                       F1=0.440 [0.241,0.566] PR-AUC=0.450 pre43=0.493 post43=0.010
+  RF + GAT late fusion (AF) s44      F1=0.525 [0.344,0.652] PR-AUC=0.749 pre43=0.660 post43=0.040
+    (358s)
+  EvolveGCN (AF) s44                 F1=0.414 [0.245,0.518] PR-AUC=0.329 pre43=0.480 post43=0.013
+  RF + EvolveGCN late fusion (AF) s44 F1=0.564 [0.387,0.677] PR-AUC=0.729 pre43=0.687 post43=0.061
+    (176s)
+  GAT (AF) s45                       F1=0.368 [0.187,0.478] PR-AUC=0.423 pre43=0.415 post43=0.000
+  RF + GAT late fusion (AF) s45      F1=0.563 [0.362,0.691] PR-AUC=0.755 pre43=0.693 post43=0.030
+    (383s)
+  EvolveGCN (AF) s45                 F1=0.359 [0.202,0.462] PR-AUC=0.377 pre43=0.406 post43=0.010
+  RF + EvolveGCN late fusion (AF) s45 F1=0.545 [0.369,0.661] PR-AUC=0.737 pre43=0.681 post43=0.082
+    (211s)
+  GAT (AF) s46                       F1=0.460 [0.292,0.557] PR-AUC=0.500 pre43=0.517 post43=0.010
+  RF + GAT late fusion (AF) s46      F1=0.553 [0.357,0.681] PR-AUC=0.762 pre43=0.694 post43=0.045
+    (410s)
+  EvolveGCN (AF) s46                 F1=0.485 [0.353,0.572] PR-AUC=0.406 pre43=0.558 post43=0.261
+  RF + EvolveGCN late fusion (AF) s46 F1=0.539 [0.356,0.670] PR-AUC=0.715 pre43=0.714 post43=0.145
+    (238s)
+  elapsed 2713s
+
+=== LF ===
+  GAT (LF) s42                       F1=0.631 [0.449,0.715] PR-AUC=0.637 pre43=0.723 post43=0.000
+  RF + GAT late fusion (LF) s42      F1=0.567 [0.363,0.701] PR-AUC=0.776 pre43=0.727 post43=0.027
+    (433s)
+  EvolveGCN (LF) s42                 F1=0.397 [0.248,0.508] PR-AUC=0.314 pre43=0.500 post43=0.104
+  RF + EvolveGCN late fusion (LF) s42 F1=0.501 [0.327,0.633] PR-AUC=0.698 pre43=0.670 post43=0.094
+    (187s)
+  GAT (LF) s43                       F1=0.616 [0.437,0.709] PR-AUC=0.622 pre43=0.711 post43=0.007
+  RF + GAT late fusion (LF) s43      F1=0.494 [0.303,0.630] PR-AUC=0.735 pre43=0.651 post43=0.038
+    (334s)
+  EvolveGCN (LF) s43                 F1=0.284 [0.151,0.403] PR-AUC=0.183 pre43=0.390 post43=0.044
+  RF + EvolveGCN late fusion (LF) s43 F1=0.452 [0.273,0.594] PR-AUC=0.598 pre43=0.616 post43=0.045
+    (172s)
+  GAT (LF) s44                       F1=0.585 [0.396,0.681] PR-AUC=0.596 pre43=0.666 post43=0.000
+  RF + GAT late fusion (LF) s44      F1=0.522 [0.327,0.656] PR-AUC=0.767 pre43=0.676 post43=0.030
+    (354s)
+  EvolveGCN (LF) s44                 F1=0.289 [0.164,0.424] PR-AUC=0.184 pre43=0.410 post43=0.077
+  RF + EvolveGCN late fusion (LF) s44 F1=0.450 [0.265,0.599] PR-AUC=0.609 pre43=0.619 post43=0.046
+    (126s)
+  GAT (LF) s45                       F1=0.605 [0.406,0.710] PR-AUC=0.607 pre43=0.690 post43=0.009
+  RF + GAT late fusion (LF) s45      F1=0.485 [0.290,0.628] PR-AUC=0.737 pre43=0.651 post43=0.034
+    (394s)
+  EvolveGCN (LF) s45                 F1=0.307 [0.180,0.443] PR-AUC=0.194 pre43=0.454 post43=0.091
+  RF + EvolveGCN late fusion (LF) s45 F1=0.505 [0.318,0.646] PR-AUC=0.720 pre43=0.684 post43=0.063
+    (176s)
+  GAT (LF) s46                       F1=0.567 [0.358,0.687] PR-AUC=0.561 pre43=0.650 post43=0.016
+  RF + GAT late fusion (LF) s46      F1=0.509 [0.316,0.646] PR-AUC=0.739 pre43=0.677 post43=0.028
+    (365s)
+  EvolveGCN (LF) s46                 F1=0.301 [0.155,0.427] PR-AUC=0.200 pre43=0.394 post43=0.108
+  RF + EvolveGCN late fusion (LF) s46 F1=0.465 [0.275,0.610] PR-AUC=0.570 pre43=0.623 post43=0.081
+    (168s)
+  elapsed 5434s
+                                     precision  recall     f1  pr_auc  f1_35_42  f1_43_49  f1_drop  top50_precision  f1_seed_sd
+model                      features                                                                                            
+EvolveGCN                  AF            0.443   0.441  0.431   0.370     0.502     0.110   -0.392            0.321       0.049
+                           LF            0.243   0.540  0.316   0.215     0.430     0.085   -0.345            0.224       0.047
+GAT                        AF            0.492   0.324  0.390   0.411     0.441     0.004   -0.437            0.282       0.056
+                           LF            0.712   0.523  0.601   0.605     0.688     0.006   -0.682            0.420       0.025
+RF + EvolveGCN late fusion AF            0.431   0.745  0.545   0.720     0.696     0.098   -0.598            0.483       0.022
+                           LF            0.355   0.716  0.475   0.639     0.643     0.066   -0.577            0.445       0.026
+RF + GAT late fusion       AF            0.442   0.720  0.547   0.746     0.680     0.036   -0.644            0.502       0.024
+                           LF            0.399   0.730  0.515   0.751     0.676     0.031   -0.645            0.488       0.032
+done in 5435s

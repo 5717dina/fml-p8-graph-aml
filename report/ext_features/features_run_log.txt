@@ -1,0 +1,31 @@
+graph/rank features built 9s; top features: ['L53', 'L55', 'L47', 'L43', 'L41']
+stacking features built 75s
+  AF (baseline)                F1=0.815 [0.644,0.899] PR-AUC=0.797 pre43=0.909 post43=0.029  (92s)
+  AF+G1 structure              F1=0.810 [0.641,0.891] PR-AUC=0.798 pre43=0.904 post43=0.029  (110s)
+  AF+G2 2-hop                  F1=0.783 [0.599,0.871] PR-AUC=0.791 pre43=0.892 post43=0.024  (138s)
+  AF+G3 rank                   F1=0.785 [0.601,0.872] PR-AUC=0.792 pre43=0.891 post43=0.024  (156s)
+  AF+G4 neigh-score            F1=0.810 [0.637,0.891] PR-AUC=0.798 pre43=0.906 post43=0.028  (171s)
+  AF+G1+G2+G3                  F1=0.795 [0.615,0.877] PR-AUC=0.790 pre43=0.894 post43=0.027  (197s)
+  AF+all                       F1=0.807 [0.637,0.886] PR-AUC=0.790 pre43=0.900 post43=0.029  (221s)
+online run for baseline and val-best non-stacking set: AF (baseline)
+  online d=1 | AF (baseline)   F1=0.870 [0.782,0.919] PR-AUC=0.869 pre43=0.910 post43=0.629  (393s)
+                      comparison  scope  estimate   ci_lo   ci_hi                    verdict
+0     AF+G1 structure - baseline  35-49   -0.0052 -0.0110 -0.0002                      worse
+1     AF+G1 structure - baseline  35-42   -0.0046 -0.0109  0.0003  no significant difference
+2     AF+G1 structure - baseline  43-49   -0.0007 -0.0029  0.0000  no significant difference
+3         AF+G2 2-hop - baseline  35-49   -0.0323 -0.0691 -0.0090                      worse
+4         AF+G2 2-hop - baseline  35-42   -0.0171 -0.0455 -0.0000                      worse
+5         AF+G2 2-hop - baseline  43-49   -0.0057 -0.0183  0.0000  no significant difference
+6          AF+G3 rank - baseline  35-49   -0.0300 -0.0545 -0.0158                      worse
+7          AF+G3 rank - baseline  35-42   -0.0179 -0.0308 -0.0093                      worse
+8          AF+G3 rank - baseline  43-49   -0.0049 -0.0146  0.0000  no significant difference
+9   AF+G4 neigh-score - baseline  35-49   -0.0050 -0.0165  0.0022  no significant difference
+10  AF+G4 neigh-score - baseline  35-42   -0.0025 -0.0150  0.0050  no significant difference
+11  AF+G4 neigh-score - baseline  43-49   -0.0014 -0.0049  0.0000  no significant difference
+12        AF+G1+G2+G3 - baseline  35-49   -0.0194 -0.0383 -0.0041                      worse
+13        AF+G1+G2+G3 - baseline  35-42   -0.0142 -0.0295 -0.0013                      worse
+14        AF+G1+G2+G3 - baseline  43-49   -0.0024 -0.0084  0.0004  no significant difference
+15             AF+all - baseline  35-49   -0.0082 -0.0236  0.0049  no significant difference
+16             AF+all - baseline  35-42   -0.0091 -0.0269  0.0045  no significant difference
+17             AF+all - baseline  43-49   -0.0003 -0.0013  0.0019  no significant difference
+done in 413s
