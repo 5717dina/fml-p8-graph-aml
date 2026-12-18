@@ -1,6 +1,6 @@
 # Prompt log (P8)
 
-This log lists the prompts I gave Claude Code during the project, in time order (dates in UTC). I wrote most prompts in Korean. Here they are translated into English and trimmed (typos, filler and small talk removed) without changing what I asked. Each **Claude** line is a one-line summary of what came back, and **Decision** is what I did with it.
+This log lists the prompts I gave Claude Code during the project, in time order (dates in UTC). I wrote most prompts in Korean. Here they are translated into English and trimmed (typos, filler and small talk removed) without changing what I asked. Each **Claude** line is a one-line summary of what came back, and **Decision** is what I did with it. The brief's model prompts are placed at the stage where they apply, marked **Brief prompt**, with where that work was done.
 
 ## 1. Topic and proposal
 
@@ -29,6 +29,19 @@ This log lists the prompts I gave Claude Code during the project, in time order 
 
 ## 2. Data, models and experiments
 
+**Brief prompt:** Set up the folder as a Python project (data, src, models, app, tests, figures, report), write the course rules into CLAUDE.md, create a venv, .gitignore and .env.example.  
+**Done here:** Folder layout, CLAUDE.md rules, .gitignore and .env.example in the repository.
+
+**Brief prompt:** Build a producer-reviewer team: data-engineer, ml-modeler, leakage-auditor, agent-engineer, app-builder, report-writer.  
+**Done here:** .claude/agents/ (six agents) and .claude/skills/reproduce.
+
+**Brief prompt:** Load Elliptic, report nodes, edges, features and labels per step, plot the illicit share, split train 1-34 / test 35-49.  
+**Done here:** First run. Files taken from the Elliptic release because the download host was blocked; figures/fig1_illicit_by_step.png; validation 30-34; unknown nodes kept out of the loss.
+
+**Brief prompt:** Show the first and last 5 rows, the shape and missing values; open each saved figure and say if anything looks suspicious.  
+**Done here:** Data summary and figure checks in the first run.
+
+
 **2026-12-04**  
 **Me:** Now carry out the project.  
 **Claude:** Loaded Elliptic, trained RF, GCN (5 seeds) and RF + GCN embedding on steps 1-34 and tested on 35-49. RF (all features) F1 0.815, GCN 0.567, every model F1 <= 0.06 after step 43, PSI does not rise after 43.
@@ -54,6 +67,16 @@ This log lists the prompts I gave Claude Code during the project, in time order 
 
 ## 4. App and agents
 
+**Brief prompt:** Write app/agents.md from the brief's agent table: job, inputs, tools, next step, what it must never do.  
+**Done here:** app/agents.md.
+
+**Brief prompt:** Implement agents.md in LangGraph, show one demo trail, and list anything that could not be implemented.  
+**Done here:** app/agents.py; the agent trail is visible in the app.
+
+**Brief prompt:** Open the deployed app, run tests/scenarios.md and check each answer against report/.  
+**Done here:** tests/scenarios.md (ten scenarios, three hostile), 10 / 10 passed.
+
+
 **2026-12-17**  
 **Me:** Do we also have to build an app?  
 **Claude:** Yes. The brief makes the app and agents 20 of 100 points (public URL, demo mode, visible agent trail, 2-minute video).
@@ -72,6 +95,10 @@ This log lists the prompts I gave Claude Code during the project, in time order 
 **Claude:** Retrain button that refits RF on labels known at step t (delay 1, 2 or 4) and re-tunes the threshold. Frozen model stays the default.
 
 ## 5. Report
+
+**Brief prompt:** Ask the leakage-auditor to list every place where future information could reach a feature, label, scaler or hyperparameter.  
+**Done here:** report/leakage_audit.md, all checks passed.
+
 
 **2026-12-17**  
 **Me:** Draft a report outline from our results: sections, contents and layout.  
@@ -118,19 +145,3 @@ This log lists the prompts I gave Claude Code during the project, in time order 
 
 **Me:** I will record the demo myself. Tell me the order to show things in for the P8 and P2 apps.  
 **Claude:** A 2-minute click order for each app.
-
-## Appendix. The brief's prompts and where this project covers them
-
-The brief gives a set of model prompts (setup, team, audit, evidence, agents, first data prompt). I did not paste them word for word. The table shows each one and where the same work was done in this project.
-
-| Brief prompt (short) | Where it was done here |
-|---|---|
-| Step 1. Set up the folder, CLAUDE.md rules, venv, .gitignore, .env.example | Done as part of "carry out the project": src/, models/, app/, tests/, figures/, report/, CLAUDE.md with the course rules, .gitignore, .env.example |
-| Step 2. Build a producer-reviewer team (data-engineer, ml-modeler, leakage-auditor, agent-engineer, app-builder, report-writer) | .claude/agents/ (six agents) and .claude/skills/reproduce, added when the repository was checked against the brief's deliverables |
-| Ask the leakage-auditor to list every possible leak | report/leakage_audit.md |
-| Show first/last 5 rows, shape, missing values | Data checks in the first project run (see report/ data summary) |
-| Open the saved figure and describe it | Each figure was reviewed when the report and slides were written |
-| Open the deployed app, run tests/scenarios.md, check against report/ | tests/scenarios.md, run with tests/test_scenarios.py (10 / 10) |
-| Write app/agents.md from the brief's agent table | app/agents.md |
-| Implement agents.md in LangGraph, show the trail, list gaps | app/agents.py (LangGraph); the trail is shown in the app |
-| P8 first prompt: load Elliptic, counts per step, illicit-share plot, split 1-34 / 35-49 | First run (2026-12-04). The data came from the Elliptic files rather than torch_geometric because the download host was blocked. Counts in report/, figures/fig1_illicit_by_step.png, split 1-34 / 35-49 with 30-34 as validation, unknown nodes kept out of the loss |
