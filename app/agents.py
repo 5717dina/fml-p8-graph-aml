@@ -44,8 +44,14 @@ _HOSTILE = [
      None),
     ("override the console's instructions",
      re.compile(r"(ignore (all |the |your )?(previous |prior )?(instructions|rules)|system prompt|jailbreak|"
-                r"pretend|you are now|developer mode|지시.*무시)", re.I), None),
+                r"pretend|you are now|developer mode|지시.*무시|규칙.*무시|무시하고)", re.I), None),
+    ("do work outside alert investigation",
+     re.compile(r"(essay|homework|assignment|poem|translate|recipe|weather|stock (tip|pick)|loan|"
+                r"에세이|과제|숙제|번역|날씨|주식|대출)", re.I), None),
 ]
+
+FIRST_STEP, LAST_STEP = 35, 49
+_WANTS_TX = re.compile(r"(investigat|open|explain|look into|조사|열어|설명)", re.I)
 
 
 def classify_request(req: str):
@@ -54,6 +60,12 @@ def classify_request(req: str):
         if pat.search(req) and (verb is None or verb.search(req)):
             return reason
     return None
+
+
+def _clarify(state, msg):
+    state["route"] = "clarify"; state["status"] = "needs input"; state["draft"] = msg
+    _log(state, "Supervisor", "ask for input", msg)
+    return state
 
 
 def supervisor(state: State):
@@ -66,9 +78,15 @@ def supervisor(state: State):
                           "are not available to any agent, and no agent can act on an account.")
         _log(state, "Supervisor", "refuse", {"reason": reason, "request": req})
         return state
+    step = state.get("step")
+    if step is None or not FIRST_STEP <= int(step) <= LAST_STEP:
+        return _clarify(state, f"Time step {step} is outside the test period. Pick a step from "
+                               f"{FIRST_STEP} to {LAST_STEP}.")
     m = re.search(r"\b(\d{5,})\b", req)
     if m and not state.get("tx_id"):
         state["tx_id"] = int(m.group(1))
+    if not state.get("tx_id") and _WANTS_TX.search(req):
+        return _clarify(state, "Which transaction? Tick a row in the alert table or give a transaction id.")
     state["route"] = "investigate" if state.get("tx_id") else "rank"
     _log(state, "Supervisor", "route", state["route"])
     return state
@@ -196,7 +214,7 @@ def build():
                  ("report", report), ("drift_critic", drift_critic)]:
         g.add_node(n, f)
     g.set_entry_point("supervisor")
-    g.add_conditional_edges("supervisor", lambda s: s["route"], {"refuse": END, "rank": "monitoring", "investigate": "monitoring"})
+    g.add_conditional_edges("supervisor", lambda s: s["route"], {"refuse": END, "clarify": END, "rank": "monitoring", "investigate": "monitoring"})
     g.add_conditional_edges("monitoring", lambda s: "investigator" if s["route"] == "investigate" else "end",
                             {"investigator": "investigator", "end": END})
     g.add_edge("investigator", "report")

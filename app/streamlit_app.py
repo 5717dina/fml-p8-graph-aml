@@ -220,6 +220,9 @@ with right:
 true labels of test-period transactions are hidden from every agent, and no agent can act on an account.</p>
 <p class="muted">No tool was called. The agent trail below shows the decision.</p></div>""",
                         unsafe_allow_html=True)
+        elif route == "clarify":
+            st.markdown(f'<div class="card refuse"><div class="card-top">{chip("Needs input", "redfill")}</div>'
+                        f'<p>{html.escape(state.get("draft") or "")}</p></div>', unsafe_allow_html=True)
         elif status == "error":
             st.markdown(f'<div class="card refuse"><div class="card-top">{chip("Not found", "redfill")}</div>'
                         f'<p>{html.escape(state.get("draft") or "")}</p></div>', unsafe_allow_html=True)

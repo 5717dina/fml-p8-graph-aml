@@ -22,6 +22,10 @@ Without an API key the app opens in demo mode: the Report agent uses a fixed tem
 | `src/build_app_retrain.py` | writes the retraining data for the app and runs the scheduled retraining job |
 | `app/` | Streamlit AML Investigation Console + LangGraph agents (`agents.md`, `agents.py`, `tools.py`) |
 | `figures/`, `report/` | PNG figures (150 dpi) and CSV result tables |
+| `tests/` | agent scenarios: `scenarios.md` (7 ordinary, 3 hostile) and `test_scenarios.py` (10/10 pass) |
+| `report/prompt_log.md` | prompts used during the project |
+| `report/leakage_audit.md` | leakage-auditor review of the results |
+| `.claude/` | development team (data-engineer, ml-modeler, leakage-auditor, agent-engineer, app-builder, report-writer) and a `reproduce` skill |
 
 ## Reproduce
 ```bash
