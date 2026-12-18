@@ -5,6 +5,8 @@ Question: does transaction-graph information help detect illicit Bitcoin transac
 
 ## Live app
 **App URL:** https://forfml.streamlit.app (Streamlit Community Cloud, entrypoint `app/streamlit_app.py`).
+**Retraining loop.** The console starts on the frozen model. Under *Model version* the analyst can switch to a retrained version: for step *t*, a random forest with the main model's settings is refit on the training labels (1-34), the investigation outcomes of steps up to *t − d* (they come back *d* steps late; *d* = 1, 2 or 4) and the analyst's Escalate/Dismiss decisions, and the threshold is re-tuned out of sample on the most recent labelled steps (`app/retrain.py`). A scheduled job (`src/build_app_retrain.py`) precomputes this for every test step without analyst decisions; *Retrain now* refits live with them. This is the label-delay scenario of `src/ext_rolling.py`; its threshold rule is simpler, so the app's figures differ slightly (step 43-49 F1 with *d* = 1: 0.60 in the app, 0.635 in the report).
+
 Without an API key the app opens in demo mode: the Report agent uses a fixed template and four demo scenarios (two of them hostile) can be run with one click.
 
 ## Layout
@@ -17,6 +19,7 @@ Without an API key the app opens in demo mode: the Report agent uses a fixed tem
 | `src/run_experiment.py` | full experiment, writes `report/results_all_runs.csv`, `report/trials.csv` |
 | `src/analysis.py` | main table, H1-H4 tests, PSI drift, figures |
 | `src/freeze.py` | picks the app model by validation PR-AUC and writes `app/data/` |
+| `src/build_app_retrain.py` | writes the retraining data for the app and runs the scheduled retraining job |
 | `app/` | Streamlit AML Investigation Console + LangGraph agents (`agents.md`, `agents.py`, `tools.py`) |
 | `figures/`, `report/` | PNG figures (150 dpi) and CSV result tables |
 
@@ -30,9 +33,10 @@ python data.py            # ~1 min
 python run_experiment.py  # ~55 min on 4 CPU cores (GCN: 5 seeds x 2 feature sets)
 python analysis.py
 python freeze.py
+python build_app_retrain.py   # ~13 min: retraining data + scheduled job for the app
 cd .. && streamlit run app/streamlit_app.py
 ```
-The app reads only `app/data/` and `models/frozen_model.joblib`; it never retrains.
+The app reads only `app/data/` and `models/frozen_model.joblib`. It never changes the frozen model; a retrained version is made only when the analyst asks for it.
 With `ANTHROPIC_API_KEY` set in `.env`, the Report agent words the draft with Claude from tool facts only; without a key it uses a fixed template. Either way the Drift critic checks every number against the tool outputs.
 
 ## Leakage guards

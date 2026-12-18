@@ -57,6 +57,8 @@ header[data-testid="stHeader"]{background:transparent;height:0}
 .card h3{font-size:19px!important;font-weight:800!important;color:var(--ink)!important;padding:6px 0 6px!important;margin:0!important}
 .card p{color:var(--sub);font-size:14.5px;line-height:1.6;margin:6px 0}
 .card-top{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.card.mv{font-size:14.5px;color:var(--sub);line-height:1.9;padding:14px 18px}
+.card.mv .num{font-size:16px}
 .card.empty{background:var(--sky0);box-shadow:none;border:1px dashed var(--sky3);text-align:center;padding:40px 20px}
 .card.refuse{border-left:4px solid var(--rise)}
 .card .req{font-weight:700;color:var(--ink);background:var(--alt);border-radius:8px;padding:8px 12px}

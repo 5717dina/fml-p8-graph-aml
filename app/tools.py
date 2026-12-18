@@ -1,9 +1,11 @@
 """Python tools the agents may call. Every number shown in the app comes from here.
 
 The tools read only the frozen model's outputs (app/data/*). They never read true labels
-and never retrain or change the threshold.
+and never retrain or change the threshold themselves: a retrained version exists only when the
+analyst presses Retrain (app/retrain.py), and the tools then read that version's scores.
 """
 import json
+from contextvars import ContextVar
 from functools import lru_cache
 from pathlib import Path
 import pandas as pd
@@ -12,8 +14,38 @@ DATA = Path(__file__).parent / "data"
 
 
 @lru_cache(None)
-def _scores():
+def _frozen_scores():
     return pd.read_parquet(DATA / "test_scores.parquet")
+
+
+# The model version the console is using in this run: None = the frozen model, or a retrained
+# version from app/retrain.py ({"step", "threshold", "scores", ...}) that replaces the scores of its step.
+_ACTIVE: ContextVar = ContextVar("active_version", default=None)
+
+
+def use_version(version):
+    """Set the model version the tools read for this run (None = frozen model)."""
+    _ACTIVE.set(version)
+
+
+def active_version():
+    v = _ACTIVE.get()
+    if v is None:
+        return {"name": "frozen", "threshold": model_card()["threshold"]}
+    return {"name": f"retrained for step {v['step']}", "threshold": v["threshold"], "step": v["step"]}
+
+
+def _scores():
+    s = _frozen_scores()
+    v = _ACTIVE.get()
+    if v is None:
+        return s
+    return pd.concat([s[s.step != v["step"]], v["scores"][["txId", "step", "risk", "flagged"]]], ignore_index=True)
+
+
+def _threshold(step):
+    v = _ACTIVE.get()
+    return v["threshold"] if v is not None and v["step"] == step else model_card()["threshold"]
 
 
 @lru_cache(None)
@@ -38,7 +70,7 @@ def risk_scores(step: int, top_n: int = 50):
     g = s[s.step == step].sort_values("risk", ascending=False)
     top = g.head(top_n)
     return {"step": int(step), "n_transactions": int(len(g)), "n_flagged": int(g.flagged.sum()),
-            "threshold": round(model_card()["threshold"], 4),
+            "threshold": round(_threshold(step), 4), "model_version": active_version()["name"] if _ACTIVE.get() is not None and _ACTIVE.get()["step"] == step else "frozen",
             "top": [{"rank": i + 1, "txId": int(r.txId), "risk": round(float(r.risk), 4), "flagged": bool(r.flagged)}
                     for i, r in enumerate(top.itertuples())]}
 
@@ -63,7 +95,8 @@ def neighbour_stats(tx_id: int):
     sub = k_hop_subgraph(tx_id, 2)
     s = _scores().set_index("txId")
     me = s.loc[tx_id]
-    out = {"txId": int(tx_id), "step": int(me.step), "risk": round(float(me.risk), 4), "flagged": bool(me.flagged)}
+    out = {"txId": int(tx_id), "step": int(me.step), "risk": round(float(me.risk), 4), "flagged": bool(me.flagged),
+           "threshold": round(_threshold(int(me.step)), 4)}
     for hop in (1, 2):
         ids = [n for n, h in sub["nodes"].items() if h == hop]
         r = s.loc[ids] if ids else s.iloc[0:0]

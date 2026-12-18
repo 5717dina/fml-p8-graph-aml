@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import pandas as pd
 import streamlit as st
 import matplotlib.pyplot as plt
-import tools, agents
+import tools, agents, retrain
 from theme import CSS, NAVY, RISE, MIST, MUTE
 
 st.set_page_config(page_title="AML Investigation Console", page_icon="🛡️", layout="wide",
@@ -30,6 +30,9 @@ ss.setdefault("request", "")
 ss.setdefault("tx", None)
 ss.setdefault("last_pick", None)
 ss.setdefault("decisions", [])
+ss.setdefault("mode", "Frozen")             # which model version the console uses (brief rule B: frozen by default)
+ss.setdefault("delay", 1)                   # label delay in steps (1 step = about two weeks)
+ss.setdefault("live", {})                   # (step, d) -> version retrained live with analyst decisions
 
 
 def chip(text, kind="line"):
@@ -40,14 +43,26 @@ def num(v, unit=""):
     return f'<span class="num">{v}</span><span class="unit">{unit}</span>'
 
 
+def current_version(step=None):
+    """The model version the console uses for a step (None = frozen), set on the tools for this run."""
+    step = ss.step if step is None else step
+    v = None
+    if ss.mode == "Retrained":
+        v = ss.live.get((step, ss.delay)) or retrain.scheduled(step, ss.delay)
+    tools.use_version(v)
+    return v
+
+
 # ---------------- demo scenarios (callbacks run before the widgets are drawn) ----------------
 def _top_alert():
+    current_version()
     ss.request = ""; ss.tx = tools.risk_scores(ss.step, 1)["top"][0]["txId"]
 
 
 def _drift_step():
     warn = next(s for s in STEPS if tools.feature_drift(s)["warn"])
-    ss.step = warn; ss.request = ""; ss.tx = tools.risk_scores(warn, 1)["top"][0]["txId"]
+    ss.step = warn; current_version(warn)
+    ss.request = ""; ss.tx = tools.risk_scores(warn, 1)["top"][0]["txId"]
 
 
 def _ask(text):
@@ -82,8 +97,9 @@ st.markdown(f"""
 <div class="hero">
   <div class="hero-text">
     <h1>Which transactions should an analyst open first?</h1>
-    <p>A frozen random-forest model ranks every transaction of a time step. Agents investigate the payment
-       graph, draft a report and check it for drift. An analyst makes the final call.</p>
+    <p>A random-forest model ranks every transaction of a time step. Agents investigate the payment
+       graph, draft a report and check it for drift. The analyst makes the final call, and each decision
+       becomes a label the model is retrained on.</p>
   </div>
   <div class="kpis">
     <div class="kpi"><div class="kpi-l">Test F1 · steps 35–49</div>{num(f"{card['test_f1']:.3f}")}</div>
@@ -93,7 +109,7 @@ st.markdown(f"""
     <div class="kpi"><div class="kpi-l">Threshold · val 30–34</div>{num(f"{card['threshold']:.2f}")}</div>
   </div>
   <div class="hero-foot">{card['model']} · precision {card['test_precision']:.3f} · recall {card['test_recall']:.3f}
-       · frozen after testing, never retrained in the app</div>
+       · figures above: the frozen model, fit once on steps 1–34</div>
 </div>""", unsafe_allow_html=True)
 
 # ---------------- controls ----------------
@@ -108,8 +124,55 @@ st.markdown('<div class="scen-label">Demo scenarios</div>', unsafe_allow_html=Tr
 for col, (label, fn, args) in zip(st.columns(len(SCENARIOS)), SCENARIOS):
     col.button(label, width="stretch", on_click=fn, args=args)
 
-# ---------------- main ----------------
+# ---------------- model version: the retraining loop ----------------
+def _decision_labels():
+    lab = {}
+    for _, tx, dec in reversed(ss.decisions):          # oldest first, so the latest decision wins
+        lab[int(tx)] = 1 if dec == "Escalated" else 0
+    return lab
+
+
+def _retrain_now():
+    sch = retrain.scheduled(ss.step, ss.delay)
+    with st.spinner(f"Retraining the forest for step {ss.step} with every label in hand ..."):
+        ss.live[(ss.step, ss.delay)] = retrain.retrain(ss.step, ss.delay, _decision_labels(), card["threshold"],
+                                                       threshold=sch) | {"decisions_used": len(_decision_labels())}
+    ss.mode = "Retrained"
+
+
 d = tools.feature_drift(step)
+version = current_version(step)
+
+DELAYS = {1: "1 step (about 2 weeks)", 2: "2 steps (about 4 weeks)", 4: "4 steps (about 8 weeks)"}
+with st.container(border=False):
+    st.markdown('<div class="sec-head" style="margin-top:6px"><h2>Model version</h2>'
+                + (chip("Drift warning in this step · retraining recommended", "red") if d["warn"] else "")
+                + "</div>", unsafe_allow_html=True)
+    m1, m2, m3 = st.columns([1.1, 1.1, 1], vertical_alignment="bottom")
+    m1.radio("Console uses", ["Frozen", "Retrained"], key="mode", horizontal=True,
+             help="Frozen: fit once on steps 1–34. Retrained: refit for this step on every label already in hand.")
+    m2.selectbox("Investigation outcomes arrive after", list(DELAYS), key="delay", format_func=DELAYS.get)
+    n_new = len(_decision_labels()) - (ss.live.get((step, ss.delay), {}).get("decisions_used", 0))
+    m3.button(f"Retrain now · {len(_decision_labels())} analyst decisions", type="primary", width="stretch",
+              on_click=_retrain_now, help="Refits the random forest for this step. Only the analyst can start it.")
+    if version is None:
+        info = (chip("Frozen model", "line") + " fit once on steps 1–34 · threshold "
+                + num(f"{card['threshold']:.2f}") + " · never updated")
+    else:
+        live = (step, ss.delay) in ss.live
+        tag = chip("Retrained · live, with your decisions" if live else "Retrained · scheduled job", "navy")
+        note = f"Threshold rule: {version['threshold_rule']}."
+        if live and n_new > 0:
+            note += f" {n_new} decision(s) made since this retrain."
+        if not live and _decision_labels():
+            note += " Press Retrain now to add your decisions."
+        info = (f"{tag} for step {version['step']} · labels in hand: {num(format(version['n_training'], ','))} training "
+                f"(steps 1–34) + {num(format(version['n_outcomes'], ','))} investigation outcomes "
+                f"(steps 35–{version['outcomes_up_to_step']}) + {num(version['n_analyst'])} analyst decisions · "
+                f"threshold {num(format(version['threshold'], '.2f'))}<div class='muted small'>{note}</div>")
+    st.markdown(f'<div class="card mv">{info}</div>', unsafe_allow_html=True)
+
+# ---------------- main ----------------
 ranked = tools.risk_scores(step, card["top_k"])
 left, right = st.columns([1, 1.25], gap="large")
 
@@ -119,7 +182,7 @@ with left:
     st.markdown(f"""
 <div class="sec-head"><h2>Top {card['top_k']} alerts · step {step}</h2>{drift_chip}</div>
 <div class="sec-sub">{num(f"{ranked['n_transactions']:,}")} transactions ·
-  {num(f"{ranked['n_flagged']:,}")} above the threshold · tick a row's box to investigate</div>""",
+  {num(f"{ranked['n_flagged']:,}")} above the threshold {ranked['threshold']} · tick a row's box to investigate</div>""",
                 unsafe_allow_html=True)
     tab = pd.DataFrame(ranked["top"])
     tab["status"] = tab.flagged.map({True: "Flagged", False: "Below threshold"})
@@ -183,7 +246,7 @@ true labels of test-period transactions are hidden from every agent, and no agen
 <div class="card-top">{flag}{crit}<span class="muted small">step {nb['step']}</span></div>
 <h3 class="tx">Transaction <span class="num">{nb['txId']}</span></h3>
 <div class="tiles">
-  <div class="tile"><div class="kpi-l">Risk</div>{num(f"{nb['risk']:.4f}")}<div class="muted small">threshold {card['threshold']:.2f}</div></div>
+  <div class="tile"><div class="kpi-l">Risk</div>{num(f"{nb['risk']:.4f}")}<div class="muted small">threshold {nb['threshold']:.2f}</div></div>
   <div class="tile"><div class="kpi-l">1-hop flagged</div>{num(nb['hop1_flagged'])}<span class="unit"> / {nb['hop1_n']}</span></div>
   <div class="tile"><div class="kpi-l">2-hop flagged</div>{num(nb['hop2_flagged'])}<span class="unit"> / {nb['hop2_n']}</span></div>
 </div></div>""", unsafe_allow_html=True)
@@ -212,18 +275,20 @@ true labels of test-period transactions are hidden from every agent, and no agen
                             unsafe_allow_html=True)
 
             if status.startswith("passed"):
-                st.markdown('<div class="approve-h">Analyst decision · nothing happens to the account until you press a button</div>',
+                st.markdown('<div class="approve-h">Analyst decision · nothing happens to the account until you press a button · each decision is stored as a label for the next retrain</div>',
                             unsafe_allow_html=True)
                 b1, b2 = st.columns(2)
                 key = str(nb["txId"])
-                if b1.button("Escalate and freeze (approve)", type="primary", width="stretch", key="ap" + key):
-                    ss.decisions.insert(0, (datetime.now().strftime("%H:%M:%S"), nb["txId"], "Escalated"))
-                if b2.button("Dismiss alert", width="stretch", key="dm" + key):
-                    ss.decisions.insert(0, (datetime.now().strftime("%H:%M:%S"), nb["txId"], "Dismissed"))
+                def _decide(tx, what):
+                    ss.decisions.insert(0, (datetime.now().strftime("%H:%M:%S"), tx, what))
+                b1.button("Escalate and freeze (approve)", type="primary", width="stretch", key="ap" + key,
+                          on_click=_decide, args=(nb["txId"], "Escalated"))
+                b2.button("Dismiss alert", width="stretch", key="dm" + key, on_click=_decide, args=(nb["txId"], "Dismissed"))
                 last = next((x for x in ss.decisions if x[1] == nb["txId"]), None)
                 if last:
                     st.markdown(f'<div class="toast"><span class="dot"></span>Transaction {last[1]} '
-                                f'<b>{last[2].lower()}</b> by the analyst at {last[0]}. (Recorded in this session only.)</div>',
+                                f'<b>{last[2].lower()}</b> by the analyst at {last[0]}. Stored as a label '
+                                f'({"illicit" if last[2] == "Escalated" else "licit"}) for the next retrain.</div>',
                                 unsafe_allow_html=True)
 
         n_tr = len(state.get("trail", []))

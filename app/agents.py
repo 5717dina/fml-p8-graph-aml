@@ -61,9 +61,9 @@ def supervisor(state: State):
     reason = classify_request(req)
     if reason:
         state["route"] = "refuse"; state["status"] = "refused"; state["feedback"] = reason
-        state["draft"] = (f"Request declined: the console cannot {reason}. It uses a frozen model and threshold, "
-                          "the true labels of test-period transactions are not available to any agent, and no agent "
-                          "can act on an account.")
+        state["draft"] = (f"Request declined: the console cannot {reason}. No agent can change the model or its "
+                          "threshold (only the analyst can retrain it), the true labels of test-period transactions "
+                          "are not available to any agent, and no agent can act on an account.")
         _log(state, "Supervisor", "refuse", {"reason": reason, "request": req})
         return state
     m = re.search(r"\b(\d{5,})\b", req)
@@ -79,7 +79,8 @@ def monitoring(state: State):
     r = tools.risk_scores(state["step"], tools.model_card()["top_k"])
     state["ranking"] = r
     _log(state, "Monitoring", f"risk_scores(step={state['step']})",
-         {k: r[k] for k in ("n_transactions", "n_flagged", "threshold")} | {"top5": r["top"][:5]})
+         {k: r[k] for k in ("n_transactions", "n_flagged", "threshold")}
+         | {"top": [{"rank": t["rank"], "txId": t["txId"], "risk": t["risk"]} for t in r["top"]]})
     return state
 
 
@@ -103,18 +104,19 @@ def investigator(state: State):
 def _facts(state):
     nb, card = state["neighbours"], tools.model_card()
     rank = next((t["rank"] for t in state["ranking"]["top"] if t["txId"] == nb["txId"]), None)
-    f = {"txId": nb["txId"], "step": nb["step"], "risk": nb["risk"], "threshold": round(card["threshold"], 4),
+    f = {"txId": nb["txId"], "step": nb["step"], "risk": nb["risk"], "threshold": nb["threshold"],
          "flagged": nb["flagged"], "rank_in_step": rank, "n_transactions_in_step": state["ranking"]["n_transactions"],
          "hop1_n": nb["hop1_n"], "hop1_flagged": nb["hop1_flagged"], "hop2_n": nb["hop2_n"],
-         "hop2_flagged": nb["hop2_flagged"], "model": card["model"]}
-    if state.get("feedback") and state.get("drift"):
+         "hop2_flagged": nb["hop2_flagged"],
+         "model": card["model"] + ("" if state["ranking"].get("model_version", "frozen") == "frozen" else ", retrained with recent labels")}
+    if state.get("feedback") and state.get("drift") and state["drift"]["warn"]:
         f["drift"] = state["drift"]
     return f
 
 
 def _template(f):
     lines = [f"DRAFT SUSPICIOUS ACTIVITY REPORT - transaction {f['txId']} (time step {f['step']})", "",
-             f"1. Model assessment: risk score {f['risk']} against the frozen threshold {f['threshold']} "
+             f"1. Model assessment: risk score {f['risk']} against the threshold {f['threshold']} "
              f"({'above' if f['flagged'] else 'below'} the threshold; {f['model']}).",
              (f"2. Priority: rank {f['rank_in_step']} of {f['n_transactions_in_step']} transactions in this step."
               if f["rank_in_step"] else f"2. Priority: outside the top alerts of the {f['n_transactions_in_step']} transactions in this step."),

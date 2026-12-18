@@ -1,0 +1,452 @@
+{
+ "1:35": {
+  "step": 35,
+  "d": 1,
+  "threshold": 0.3167,
+  "threshold_rule": "best F1 on steps 32-34, scored by a forest fit on steps up to 31",
+  "n_training": 29894,
+  "n_outcomes": 0,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 34
+ },
+ "1:36": {
+  "step": 36,
+  "d": 1,
+  "threshold": 0.3467,
+  "threshold_rule": "best F1 on steps 33-35, scored by a forest fit on steps up to 32",
+  "n_training": 29894,
+  "n_outcomes": 1341,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 35
+ },
+ "1:37": {
+  "step": 37,
+  "d": 1,
+  "threshold": 0.3633,
+  "threshold_rule": "best F1 on steps 34-36, scored by a forest fit on steps up to 33",
+  "n_training": 29894,
+  "n_outcomes": 3049,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 36
+ },
+ "1:38": {
+  "step": 38,
+  "d": 1,
+  "threshold": 0.4167,
+  "threshold_rule": "best F1 on steps 35-37, scored by a forest fit on steps up to 34",
+  "n_training": 29894,
+  "n_outcomes": 3547,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 37
+ },
+ "1:39": {
+  "step": 39,
+  "d": 1,
+  "threshold": 0.46,
+  "threshold_rule": "best F1 on steps 36-38, scored by a forest fit on steps up to 35",
+  "n_training": 29894,
+  "n_outcomes": 4303,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 38
+ },
+ "1:40": {
+  "step": 40,
+  "d": 1,
+  "threshold": 0.1167,
+  "threshold_rule": "best F1 on steps 37-39, scored by a forest fit on steps up to 36",
+  "n_training": 29894,
+  "n_outcomes": 5486,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 39
+ },
+ "1:41": {
+  "step": 41,
+  "d": 1,
+  "threshold": 0.25,
+  "threshold_rule": "best F1 on steps 38-40, scored by a forest fit on steps up to 37",
+  "n_training": 29894,
+  "n_outcomes": 6697,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 40
+ },
+ "1:42": {
+  "step": 42,
+  "d": 1,
+  "threshold": 0.2767,
+  "threshold_rule": "best F1 on steps 39-41, scored by a forest fit on steps up to 38",
+  "n_training": 29894,
+  "n_outcomes": 7829,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 41
+ },
+ "1:43": {
+  "step": 43,
+  "d": 1,
+  "threshold": 0.2567,
+  "threshold_rule": "best F1 on steps 40-42, scored by a forest fit on steps up to 39",
+  "n_training": 29894,
+  "n_outcomes": 9983,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 42
+ },
+ "1:44": {
+  "step": 44,
+  "d": 1,
+  "threshold": 0.29,
+  "threshold_rule": "best F1 on steps 41-43, scored by a forest fit on steps up to 40",
+  "n_training": 29894,
+  "n_outcomes": 11353,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 43
+ },
+ "1:45": {
+  "step": 45,
+  "d": 1,
+  "threshold": 0.5167,
+  "threshold_rule": "best F1 on steps 42-44, scored by a forest fit on steps up to 41",
+  "n_training": 29894,
+  "n_outcomes": 12944,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 44
+ },
+ "1:46": {
+  "step": 46,
+  "d": 1,
+  "threshold": 0.1067,
+  "threshold_rule": "best F1 on steps 43-45, scored by a forest fit on steps up to 42",
+  "n_training": 29894,
+  "n_outcomes": 14165,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 45
+ },
+ "1:47": {
+  "step": 47,
+  "d": 1,
+  "threshold": 0.1233,
+  "threshold_rule": "best F1 on steps 44-46, scored by a forest fit on steps up to 43",
+  "n_training": 29894,
+  "n_outcomes": 14877,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 46
+ },
+ "1:48": {
+  "step": 48,
+  "d": 1,
+  "threshold": 0.15,
+  "threshold_rule": "best F1 on steps 45-47, scored by a forest fit on steps up to 44",
+  "n_training": 29894,
+  "n_outcomes": 15723,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 47
+ },
+ "1:49": {
+  "step": 49,
+  "d": 1,
+  "threshold": 0.0833,
+  "threshold_rule": "best F1 on steps 46-48, scored by a forest fit on steps up to 45",
+  "n_training": 29894,
+  "n_outcomes": 16194,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 48
+ },
+ "2:35": {
+  "step": 35,
+  "d": 2,
+  "threshold": 0.3367,
+  "threshold_rule": "best F1 on steps 31-33, scored by a forest fit on steps up to 30",
+  "n_training": 29894,
+  "n_outcomes": 0,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 33
+ },
+ "2:36": {
+  "step": 36,
+  "d": 2,
+  "threshold": 0.3167,
+  "threshold_rule": "best F1 on steps 32-34, scored by a forest fit on steps up to 31",
+  "n_training": 29894,
+  "n_outcomes": 0,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 34
+ },
+ "2:37": {
+  "step": 37,
+  "d": 2,
+  "threshold": 0.3467,
+  "threshold_rule": "best F1 on steps 33-35, scored by a forest fit on steps up to 32",
+  "n_training": 29894,
+  "n_outcomes": 1341,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 35
+ },
+ "2:38": {
+  "step": 38,
+  "d": 2,
+  "threshold": 0.3633,
+  "threshold_rule": "best F1 on steps 34-36, scored by a forest fit on steps up to 33",
+  "n_training": 29894,
+  "n_outcomes": 3049,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 36
+ },
+ "2:39": {
+  "step": 39,
+  "d": 2,
+  "threshold": 0.4167,
+  "threshold_rule": "best F1 on steps 35-37, scored by a forest fit on steps up to 34",
+  "n_training": 29894,
+  "n_outcomes": 3547,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 37
+ },
+ "2:40": {
+  "step": 40,
+  "d": 2,
+  "threshold": 0.46,
+  "threshold_rule": "best F1 on steps 36-38, scored by a forest fit on steps up to 35",
+  "n_training": 29894,
+  "n_outcomes": 4303,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 38
+ },
+ "2:41": {
+  "step": 41,
+  "d": 2,
+  "threshold": 0.1167,
+  "threshold_rule": "best F1 on steps 37-39, scored by a forest fit on steps up to 36",
+  "n_training": 29894,
+  "n_outcomes": 5486,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 39
+ },
+ "2:42": {
+  "step": 42,
+  "d": 2,
+  "threshold": 0.25,
+  "threshold_rule": "best F1 on steps 38-40, scored by a forest fit on steps up to 37",
+  "n_training": 29894,
+  "n_outcomes": 6697,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 40
+ },
+ "2:43": {
+  "step": 43,
+  "d": 2,
+  "threshold": 0.2767,
+  "threshold_rule": "best F1 on steps 39-41, scored by a forest fit on steps up to 38",
+  "n_training": 29894,
+  "n_outcomes": 7829,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 41
+ },
+ "2:44": {
+  "step": 44,
+  "d": 2,
+  "threshold": 0.2567,
+  "threshold_rule": "best F1 on steps 40-42, scored by a forest fit on steps up to 39",
+  "n_training": 29894,
+  "n_outcomes": 9983,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 42
+ },
+ "2:45": {
+  "step": 45,
+  "d": 2,
+  "threshold": 0.29,
+  "threshold_rule": "best F1 on steps 41-43, scored by a forest fit on steps up to 40",
+  "n_training": 29894,
+  "n_outcomes": 11353,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 43
+ },
+ "2:46": {
+  "step": 46,
+  "d": 2,
+  "threshold": 0.5167,
+  "threshold_rule": "best F1 on steps 42-44, scored by a forest fit on steps up to 41",
+  "n_training": 29894,
+  "n_outcomes": 12944,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 44
+ },
+ "2:47": {
+  "step": 47,
+  "d": 2,
+  "threshold": 0.1067,
+  "threshold_rule": "best F1 on steps 43-45, scored by a forest fit on steps up to 42",
+  "n_training": 29894,
+  "n_outcomes": 14165,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 45
+ },
+ "2:48": {
+  "step": 48,
+  "d": 2,
+  "threshold": 0.1233,
+  "threshold_rule": "best F1 on steps 44-46, scored by a forest fit on steps up to 43",
+  "n_training": 29894,
+  "n_outcomes": 14877,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 46
+ },
+ "2:49": {
+  "step": 49,
+  "d": 2,
+  "threshold": 0.15,
+  "threshold_rule": "best F1 on steps 45-47, scored by a forest fit on steps up to 44",
+  "n_training": 29894,
+  "n_outcomes": 15723,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 47
+ },
+ "4:35": {
+  "step": 35,
+  "d": 4,
+  "threshold": 0.2833,
+  "threshold_rule": "best F1 on steps 29-31, scored by a forest fit on steps up to 28",
+  "n_training": 29894,
+  "n_outcomes": 0,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 31
+ },
+ "4:36": {
+  "step": 36,
+  "d": 4,
+  "threshold": 0.4033,
+  "threshold_rule": "best F1 on steps 30-32, scored by a forest fit on steps up to 29",
+  "n_training": 29894,
+  "n_outcomes": 0,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 32
+ },
+ "4:37": {
+  "step": 37,
+  "d": 4,
+  "threshold": 0.3367,
+  "threshold_rule": "best F1 on steps 31-33, scored by a forest fit on steps up to 30",
+  "n_training": 29894,
+  "n_outcomes": 0,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 33
+ },
+ "4:38": {
+  "step": 38,
+  "d": 4,
+  "threshold": 0.3167,
+  "threshold_rule": "best F1 on steps 32-34, scored by a forest fit on steps up to 31",
+  "n_training": 29894,
+  "n_outcomes": 0,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 34
+ },
+ "4:39": {
+  "step": 39,
+  "d": 4,
+  "threshold": 0.3467,
+  "threshold_rule": "best F1 on steps 33-35, scored by a forest fit on steps up to 32",
+  "n_training": 29894,
+  "n_outcomes": 1341,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 35
+ },
+ "4:40": {
+  "step": 40,
+  "d": 4,
+  "threshold": 0.3633,
+  "threshold_rule": "best F1 on steps 34-36, scored by a forest fit on steps up to 33",
+  "n_training": 29894,
+  "n_outcomes": 3049,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 36
+ },
+ "4:41": {
+  "step": 41,
+  "d": 4,
+  "threshold": 0.4167,
+  "threshold_rule": "best F1 on steps 35-37, scored by a forest fit on steps up to 34",
+  "n_training": 29894,
+  "n_outcomes": 3547,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 37
+ },
+ "4:42": {
+  "step": 42,
+  "d": 4,
+  "threshold": 0.46,
+  "threshold_rule": "best F1 on steps 36-38, scored by a forest fit on steps up to 35",
+  "n_training": 29894,
+  "n_outcomes": 4303,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 38
+ },
+ "4:43": {
+  "step": 43,
+  "d": 4,
+  "threshold": 0.1167,
+  "threshold_rule": "best F1 on steps 37-39, scored by a forest fit on steps up to 36",
+  "n_training": 29894,
+  "n_outcomes": 5486,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 39
+ },
+ "4:44": {
+  "step": 44,
+  "d": 4,
+  "threshold": 0.25,
+  "threshold_rule": "best F1 on steps 38-40, scored by a forest fit on steps up to 37",
+  "n_training": 29894,
+  "n_outcomes": 6697,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 40
+ },
+ "4:45": {
+  "step": 45,
+  "d": 4,
+  "threshold": 0.2767,
+  "threshold_rule": "best F1 on steps 39-41, scored by a forest fit on steps up to 38",
+  "n_training": 29894,
+  "n_outcomes": 7829,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 41
+ },
+ "4:46": {
+  "step": 46,
+  "d": 4,
+  "threshold": 0.2567,
+  "threshold_rule": "best F1 on steps 40-42, scored by a forest fit on steps up to 39",
+  "n_training": 29894,
+  "n_outcomes": 9983,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 42
+ },
+ "4:47": {
+  "step": 47,
+  "d": 4,
+  "threshold": 0.29,
+  "threshold_rule": "best F1 on steps 41-43, scored by a forest fit on steps up to 40",
+  "n_training": 29894,
+  "n_outcomes": 11353,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 43
+ },
+ "4:48": {
+  "step": 48,
+  "d": 4,
+  "threshold": 0.5167,
+  "threshold_rule": "best F1 on steps 42-44, scored by a forest fit on steps up to 41",
+  "n_training": 29894,
+  "n_outcomes": 12944,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 44
+ },
+ "4:49": {
+  "step": 49,
+  "d": 4,
+  "threshold": 0.1067,
+  "threshold_rule": "best F1 on steps 43-45, scored by a forest fit on steps up to 42",
+  "n_training": 29894,
+  "n_outcomes": 14165,
+  "n_analyst": 0,
+  "outcomes_up_to_step": 45
+ }
+}

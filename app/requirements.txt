@@ -4,6 +4,7 @@ streamlit>=1.40
 pandas
 pyarrow
 numpy
+scikit-learn
 matplotlib
 networkx
 langgraph

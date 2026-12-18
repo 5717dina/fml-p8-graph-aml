@@ -1,6 +1,7 @@
 # AML Investigation Console - agent design
 
-The app loads the model frozen after testing and never retrains it. Agents call the Python
+The app loads the model frozen after testing. Only the analyst can start a retrain (app/retrain.py);
+no agent can. Agents call the Python
 tools in `app/tools.py`; every number shown comes from a tool. Every step, tool call and output
 is written to the trail shown in the app.
 
@@ -18,7 +19,7 @@ Job: rank the transactions of the chosen step by risk.
 Reads: the time step.
 Tools: risk_scores.
 Next: Graph investigator (if a transaction is selected), otherwise end.
-Never: change the frozen threshold.
+Never: retrain the model or change the threshold; it uses the model version the analyst chose.
 
 ## Agent: Graph investigator
 Job: describe the transaction's 2-hop neighbourhood.
